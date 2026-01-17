@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'add.css' %}">
+{% endblock %}
+{% block content %}
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="">New Passwprd:</label>
+    <input type="text" name="new_pw"> <br>
+    <button>Submit</button>
+</form>
+{% endblock %}
+</html>

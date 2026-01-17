@@ -1,0 +1,33 @@
+*{
+    padding:0%;
+    margin: 0%;
+    box-sizing: border-box;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+nav{
+    background: beige;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    position: sticky;
+    top: 0;
+}
+.logo{
+    color: maroon;
+    font-size: 22px;
+    font-weight: 700;
+}
+.links a{
+    color: maroon;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+.links a:hover {
+    color: chocolate;
+}

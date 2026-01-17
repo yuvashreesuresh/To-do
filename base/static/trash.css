@@ -1,0 +1,22 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    padding: 10px;
+    color: maroon;
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn {
+  padding: 6px 12px;   
+  font-size: 12px;      
+  border-radius: 6px; 
+  background-color: maroon; 
+  border-color: wheat;
+  color: beige;  
+}

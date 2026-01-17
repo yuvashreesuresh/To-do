@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'completed.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Completed</h1>
+<center>
+{% for i in data %}
+<h4><label>{{i.title}}</label><br></h4>
+<label>{{i.desc}}</label><br><br>
+<form action="{% url 'delete' i.id %}" method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Delete</button>
+</form>
+{% endfor %}
+</center>
+{% endblock %}
+</html>

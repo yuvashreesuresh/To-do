@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'add.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Login</h1>
+<center>
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="">Username:</label>
+    <input type="text" name="username"><br><br>
+    <label for="">Password:</label>
+    <input type="text" name="password"><br><br>
+    <button>Login</button><br><br>
+    <a href="{% url 'forget_pass' %}">Forgot password</a>
+</form>
+</center>
+{% if status %}
+<h4>Enter the valid username or password</h4>
+{% endif %}
+{% endblock %}
+</html>

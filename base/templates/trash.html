@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'trash.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Trash</h1>
+<center>
+<form action="{% url 'restore_all_trash' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn btn-success">Restore All</button>
+</form>
+<form action="{% url 'delete_all_trash' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn btn-success">Delete All</button>
+</form>
+{% for i in data %}
+<h4><label>{{i.title}}</label><br></h4>
+<label>{{i.desc}}</label><br><br>
+<form action="{% url 'restore' i.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn btn-success">Restore</button>
+</form>
+<form action="{% url 'permanent_delete' i.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn btn-success">Delete</button>
+</form>
+{% endfor %}
+</center>
+{% endblock %}
+</html>

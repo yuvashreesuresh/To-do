@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'main.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'home.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Active TODOs</h1>
+<br>
+<center>
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="">Search</label>
+    <input type="text" name="s">
+    <button class="btn">Submit</button>
+</form>
+</center>
+<br><br>
+<center>
+{% for i in data %}
+<!-- <form action="" method="POST"> -->
+<h4><label>{{i.title}}</label><br></h4>
+<label>{{i.desc}}</label><br><br>
+<!-- <a href="{% url 'delete' i.id %}" class="btn btn-danger">Delete</a> -->
+<!-- <a href="{% url 'completed' i.id %}" class="btn btn-success">Completed</a> -->
+<!-- <a href="{% url 'update' i.id %}" class="btn btn-primary">Update</a><br><br> -->
+<form action="{% url 'delete' i.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn">Delete</button>
+</form>
+<form action="{% url 'completed' i.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn">Completed</button>
+</form>
+<form action="{% url 'update' i.id %}" method="get" style="display:inline;">
+    <button class="btn">Update</button>
+</form>
+<br><br>
+<!-- </form><br><br> -->
+{% endfor %}
+</center>
+{% endblock %}
+</html>

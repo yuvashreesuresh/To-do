@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<nav>
+    <div class="logo">TO DO 📒</div>
+    <div class="links">
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'add' %}">Add</a>
+        <a href="{% url 'completed_list' %}">Completed</a>
+        <a href="{% url 'trash' %}">Trash</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</nav>
+</html>

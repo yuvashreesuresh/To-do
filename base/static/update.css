@@ -1,0 +1,33 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    padding: 20px;
+    color: maroon;
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+input {
+  height: 30px;
+  width: 300px;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+button {
+  padding: 12px 24px;   
+  font-size: 14px;      
+  border-radius: 6px; 
+  background-color: maroon; 
+  border-color: wheat;
+  color: beige;
+}
